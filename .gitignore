@@ -1,0 +1,6 @@
+5М 7У Веб-разработка на Python.pptx.pdf
+5М 7У ДЗ SQLAlchemy и Alembic.pdf
+*.pyc
+*__pycache__
+.ruff_cache
+*.DS_Store
