@@ -65,5 +65,6 @@ def test_create_order_rollback_on_injected_failure():
         orders_after = check_session.scalars(
             select(Order).where(Order.user_id == user_id)
         ).all()
+        assert user_after is not None
         assert user_after.balance == Decimal("100.00")
         assert orders_after == []

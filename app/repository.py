@@ -2,6 +2,7 @@ from decimal import Decimal
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
+
 from .models import Order, OrderID, StatusProgress, User, UserEmail, UserID
 
 
@@ -16,7 +17,7 @@ class UserRepository:
 
     def find_by_id(self, user_id: UserID) -> User | None:
         return self.session.get(User, user_id)
-    
+
     def find_all_users(self) -> list[User]:
         stmt = select(User)
         return list(self.session.scalars(stmt).all())

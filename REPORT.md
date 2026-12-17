@@ -1,8 +1,5 @@
 # Отчёт по домашнему заданию: SQLAlchemy и Alembic
 
-**Репозиторий (GitLab):** `[TODO: вставь ссылку на репозиторий в GitLab]`
-
----
 
 ## Часть 1. Обязательная практическая реализация
 
@@ -187,9 +184,7 @@ def test_create_order_rollback_on_injected_failure():
 - **Последствие:** При `N` пользователях выполняется `1 + N` SQL-запросов: 1 запрос `SELECT ... FROM users` и `N` отдельных запросов `SELECT ... FROM orders WHERE ... = orders.user_id`. С ростом `N` линейно растут сетевые задержки и нагрузка на БД.
 - **Исправление:** Использовать пакетную загрузку через `selectinload`:
   ```python
-  users = session.scalars(
-      select(User).options(selectinload(User.orders))
-  ).all()
+  users = session.scalars(select(User).options(selectinload(User.orders))).all()
   ```
   Тогда выполняются ровно 2 запроса: основной (`SELECT ... FROM users`) и пакетный с `IN` (`SELECT ... FROM orders WHERE orders.user_id IN (...)`).
 - **Проверка (описание и результат эксперимента):** На нескольких пользователях (`N = 12`) для каждого варианта открывается **свежая `Session`** (чтобы кэш Identity Map не исказил второй замер) и **сбрасывается счётчик** SQL-запросов:

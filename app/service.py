@@ -1,6 +1,7 @@
-from decimal import Decimal
-from sqlalchemy.orm import Session
 import time
+from decimal import Decimal
+
+from sqlalchemy.orm import Session
 
 from .exceptions import (
     NotEnoughMoneyForOrder,
@@ -11,8 +12,6 @@ from .exceptions import (
 )
 from .models import CreateOrder, Order, OrderID, User, UserEmail, UserID
 from .repository import OrderRepository, UserRepository
-
-
 
 
 class OrderService:
@@ -82,15 +81,14 @@ class OrderService:
     def naive_all_order_form_users(self) -> dict[UserEmail, list[Decimal]]:
         time_str = time.perf_counter()
         users: list[User] = self.user_repository.find_all_users()
-        dict = {user.email : [order.amount for order in user.orders] for user in users}
+        dict = {user.email: [order.amount for order in user.orders] for user in users}
         time_end = time.perf_counter()
-        print(f"{(time_end-time_str)*1000}мс")
+        print(f"{(time_end - time_str) * 1000}мс")
         return dict
-    
+
     def all_order_form_users_selectin(self) -> dict[UserEmail, list[Decimal]]:
         time_str = time.perf_counter()
         users: list[User] = self.user_repository.find_all_users_with_orders()
         time_end = time.perf_counter()
-        print(f"{(time_end-time_str)*1000}мс")
-        return {user.email : [order.amount for order in user.orders] for user in users}
-
+        print(f"{(time_end - time_str) * 1000}мс")
+        return {user.email: [order.amount for order in user.orders] for user in users}
